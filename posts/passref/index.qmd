@@ -1,0 +1,50 @@
+---
+title: "passref: hand a password to a command, not to the model"
+date: "2026-12-08"
+categories: [security, mcp, python, gpg, tools]
+author: "Sergey Istomin"
+image: "image.webp"
+description: "unix-pass-mcp 0.3.0 adds passref run — a secret goes into the child process, never into the chat transcript."
+---
+
+Back in the spring I wrote about [unix-pass-mcp](../unix-pass-mcp/), a hardened MCP server over the Unix [`pass`](https://www.passwordstore.org/) password manager. The one wart I couldn't wave away lived right there in the disclaimer: the whole point of the thing is to give an LLM access to your secrets, so the moment a tool like `show` returns a password, that password is sitting in the model's context, the host transcript, and whatever the provider logs. Forever.
+
+For a browser signup flow, that's roughly the cost of doing business — the password has to reach the form somehow. But a lot of what I actually use `pass` for is the terminal: `docker login`, `gh`, `psql`, a one-off `curl -u`. There's no reason the plaintext has to detour through the model just to land in a command.
+
+0.3.0 fixes that with a companion CLI: `passref run`.
+
+## The idea
+
+Instead of asking the model to fetch a secret and splice it into a command, the agent emits a *reference* and lets `passref` resolve it at the last moment:
+
+```bash
+passref run --env GH_TOKEN=passref:ci/github/token -- gh release upload v1 ./dist/*
+passref run --stdin passref:web/github.com/alice -- docker login -u alice --password-stdin
+passref run --env PGPASSWORD=passref:db/prod#Password -- psql -h db.internal -U app
+```
+
+The command the agent writes — the thing that shows up in the chat and the logs — contains `passref:ci/github/token`, never the token itself. `passref` resolves the reference through the same `pass` chokepoint and the same `PASS_MCP_ALLOWED_PATHS` allowlist the server already uses, injects the value into the child process's environment (or stdin), and masks it in whatever the child prints back. The secret's entire life is `pass` → child process. The model never sees it.
+
+A reference is `passref:<name>` for the password on line 1, or `passref:<name>#Field` for a named metadata field.
+
+## What it is, and what it isn't
+
+It's a handoff, not a sandbox.
+
+Once a value is in a child's environment, that child can do whatever it likes with it, including mailing it to `evil.com`. `passref` keeps the secret out of the model; it does nothing to stop a hostile command you handed it to. The output masking is best-effort too — it replaces the exact bytes it injected, so a command that base64-encodes the value first will slip past it. The rule is the same as it's always been: gate what the agent is allowed to run. `passref` removes one specific, nasty exposure — your password living in a transcript forever — not the need to think.
+
+## Also in 0.3.0: a leash on `grep`
+
+`grep` decrypts every in-scope entry, which is exactly the move a prompt-injected agent would love to trigger. It now refuses once the in-scope count passes `PASS_MCP_GREP_MAX_ENTRIES` (default 100), and it refuses *before* decrypting anything. The existing `confirm_decrypt_all` flag still acknowledges the cost; the cap bounds the blast radius. Set it to `0` if you genuinely want to search a thousand entries at once.
+
+## Get it
+
+0.3.0 is on [PyPI](https://pypi.org/project/unix-pass-mcp/) and in the official MCP registry, MIT-licensed:
+
+```bash
+uvx --from unix-pass-mcp==0.3.0 unix-pass-mcp
+```
+
+**[GitHub – Neanderthal/unix-pass-mcp](https://github.com/Neanderthal/unix-pass-mcp)**
+
+If you're running an agent loop that pairs a shell MCP with `pass`, `passref run` is how you stop pasting passwords into chat for terminal work too. Start read-only, scope the path, and flip writes on only while you're watching.
