@@ -13,6 +13,8 @@ For a browser signup flow, that's roughly the cost of doing business — the pas
 
 0.3.0 fixes that with a companion CLI: `passref run`.
 
+![unix-pass-mcp bridges a local `pass` store to your MCP clients; `passref run` resolves a reference and injects the secret straight into the command, so it never passes through the model.](announcement.webp)
+
 ## The idea
 
 Instead of asking the model to fetch a secret and splice it into a command, the agent emits a *reference* and lets `passref` resolve it at the last moment:
