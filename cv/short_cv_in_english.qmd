@@ -27,7 +27,7 @@ Senior Python Developer/Tech Lead
 - Desired Position: Senior Python Developer/Tech Lead
 
 ## Summary
-Experienced Senior Python Developer and Tech Lead with over 10 years of expertise in software development, system integration, and IT consulting. Proficient in Python, Django, and various cloud technologies including AWS and Azure. Proven track record in managing teams, implementing Agile practices, and delivering high-quality solutions.
+Experienced Senior Python Developer and Tech Lead with over 10 years of expertise in software development, system integration, and IT consulting. Proficient in Python, Django, and various cloud technologies including AWS and Azure. Proven track record in managing teams, implementing Agile practices, and delivering high-quality solutions. Since 2024 I have focused on LLM systems and AI agents: production RAG diagnostics, a self-hosted LLM guardrail, and agent-assisted engineering as the default way of working.
 
 
 ## Skills
@@ -35,10 +35,10 @@ Experienced Senior Python Developer and Tech Lead with over 10 years of expertis
 - Languages: English (Upper Intermediate), Russian (Native)
    
 ## Selected Projects & R&D
-Recent independent work: self-hosted LLM tooling for Russian-language and regulated technical domains, where data must stay inside the customer's network.
+Recent work: self-hosted LLM tooling for Russian-language and regulated technical domains, where data must stay inside the customer's network. Dali is built at UNIECS as the engine behind the company's "daily efficiency with AI" service.
 
-- **Dali** — on-prem RCA diagnostics for industrial equipment. Structured root-cause reports (causes with evidence, Ishikawa / 5-Why, actions) over a RAG pipeline; data stays inside the partner's network, with a pilot on an assembly line.
-    - *Technologies:* FastAPI, LiteLLM, Ollama + bge-m3, PostgreSQL + pgvector, Docker
+- **Dali** — on-prem RCA diagnostics for industrial equipment, built at UNIECS as the engine behind the company's "daily efficiency with AI" service. Structured root-cause reports (causes with evidence, Ishikawa / 5-Why, actions) over a RAG pipeline with quality checks and regression tests; data stays inside the partner's network, with pilots on live production lines. Composable services: OpenAI-compatible RCA engine, Chainlit workspace for engineers, admin console, and a separate drawing-recognition service.
+    - *Technologies:* FastAPI, Haystack, LiteLLM, Ollama + bge-m3, PostgreSQL + pgvector, Docker
 - **Rubezh** — self-hostable LLM guardrail for the Russian / technical domain. Screens input for prompt injection, jailbreaks and secret exfiltration without flagging legitimate safety-manual vocabulary; swappable rules / LLM-judge / classifier backends behind an OpenAI-compatible API.
     - *Technologies:* Python, FastAPI, LiteLLM, Docker
 - **Open source:** [Supportal](https://github.com/Neanderthal/Supportal) (web-chat to Telegram relay), [mcp-qemu-vm](https://github.com/Neanderthal/mcp-qemu-vm) and [unix-pass-mcp](https://github.com/Neanderthal/unix-pass-mcp) (MCP servers), [security-audit](https://github.com/Neanderthal/security-audit) (workstation CVE scanner).
@@ -52,6 +52,18 @@ Degree: Bachelor's degree in Computer Science and Management in Technical System
 
 ## Work Experience
 ### Professional Experience
+
+#### UNIECS
+- **Website:** [uniecs.pro](https://uniecs.pro)
+- **Industry:** Lean manufacturing consulting, AI products
+- **Position:** Tech Lead / AI Engineer
+- **Duration:** August 2026 – Present
+- **Key Achievements:**
+    - Building Dali, the on-prem AI assistant behind the company's "daily efficiency with AI" service: an engineer describes a failure symptom and gets a structured root-cause report with document evidence, Ishikawa / 5-Why, checks for confirming each hypothesis and corrective actions. Russian language; the plant's data stays inside its own network.
+        - *Technologies:* FastAPI, Haystack, LiteLLM, Ollama + bge-m3, PostgreSQL + pgvector, Docker
+    - Built the full stack solo: OpenAI-compatible RCA engine, Chainlit workspace for engineers, admin console (content, metadata, prompts, users, evaluation), and ingestion for PDFs, spreadsheets and engineering drawings in vector and OCR branches.
+    - Hybrid retrieval on PostgreSQL + pgvector: vector search and RU/EN full-text fused with RRF, equipment-scoped metadata; LiteLLM routing across DeepSeek / YandexGPT / GigaChat, local bge-m3 embeddings, and a distilled Qwen input guardrail.
+    - Evaluation harness with an LLM judge and A/B regression gates; ran the project AI-first and spec-driven, with role-specialized agents as a software-factory experiment.
 
 #### Raiffeisen
 - **Website:** [raiffeisen.com](https://www.raiffeisen.com)

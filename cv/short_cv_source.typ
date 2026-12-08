@@ -5,9 +5,9 @@
 #let muted = rgb("#666666")
 
 #set document(title: "Sergey Istomin — CV", author: "Sergey Istomin")
-#set page(paper: "a4", margin: (x: 1.45cm, top: 0.85cm, bottom: 0.7cm), numbering: none)
-#set text(font: "Roboto", size: 8.7pt, fill: rgb("#232323"))
-#set par(justify: false, leading: 0.48em)
+#set page(paper: "a4", margin: (x: 1.45cm, top: 0.85cm, bottom: 0.55cm), numbering: none)
+#set text(font: "Roboto", size: 8.5pt, fill: rgb("#232323"))
+#set par(justify: false, leading: 0.44em)
 #show link: set text(fill: accent)
 
 #let section(title) = {
@@ -30,7 +30,7 @@
   v(1.5pt)
 }
 
-#set list(marker: text(fill: accent)[•], indent: 3pt, spacing: 2pt, body-indent: 4pt)
+#set list(marker: text(fill: accent)[•], indent: 3pt, spacing: 1.7pt, body-indent: 4pt)
 
 // ---------------- Header ----------------
 #text(size: 23pt, weight: "bold", fill: accent)[Sergey Istomin]
@@ -63,18 +63,23 @@ Senior Python Developer and Tech Lead, 10+ years in backend, microservices and h
 // ---------------- Experience ----------------
 #section[Experience]
 
+#job("UNIECS", "Tech Lead / AI Engineer", "Aug 2026 – Present")[
+  - Building Dali, the on-prem AI assistant behind the company's "daily efficiency with AI" service: symptom in, structured root-cause report out, from the plant's own documentation. #tech[FastAPI, Haystack, LiteLLM, PostgreSQL/pgvector]
+  - Built the full stack solo: RCA engine, Chainlit workspace, admin console, ingestion for PDFs, spreadsheets and drawings, hybrid retrieval (vector + RU/EN full-text, RRF), distilled Qwen input guard.
+  - Run AI-first and spec-driven: written specs first, role-specialized agents implementing, lint, tests and eval gates deciding what ships.
+]
+
 #job("Raiffeisen", "Senior Python Developer / ML Engineer", "Mar 2024 – Jun 2026")[
-  - Took a part in the development of an internal corporate portal. #tech[Django, PostgreSQL, Celery, Kubernetes]
+  - Took part in an internal corporate portal; built backend services for the chatbot. #tech[Django, PostgreSQL, Celery, Kubernetes, FastAPI, Redis]
   - Built an LLM-based chatbot using a Retrieval-Augmented Generation (RAG) architecture. #tech[Python, LangChain, LlamaIndex, Transformers, PgVector]
-  - Designed and implemented a CI/CD pipeline automating build, deployment and integration for the chatbot. #tech[GitLab CI/CD, Docker, Kubernetes]
-  - Created backend services powering chatbot functionality and performance. #tech[FastAPI, PostgreSQL, Redis]
-  - Developed a module for registering and managing network equipment: inventory, onboarding, config storage, automated device interaction over the network, and centralized management via a REST API. #tech[Python, Django, DRF, PostgreSQL, SNMP, SSH]
+  - Designed and implemented the chatbot's CI/CD pipeline: build, deployment, integration. #tech[GitLab CI/CD, Docker, Kubernetes]
+  - Built network-equipment inventory and management: device attributes and configs, automated interaction over the network, REST API. #tech[Python, Django, DRF, PostgreSQL, SNMP, SSH]
   - Built a framework for benchmarking LLM inference speed. #tech[PyTorch, Transformers]
 ]
 
 #job("Positive Technologies", "Senior Python Developer", "Feb 2023 – Apr 2024")[
   - Participated in the Network Attack Discovery (NAD) service. #tech[Django, Celery, PostgreSQL, ElasticSearch]
-  - Refactored legacy synchronous modules to asyncio, significantly improving throughput; implemented sync/async interop via message queues and integrated process-based scanning tools into the pipeline. #tech[Python, asyncio, multiprocessing]
+  - Moved legacy scanning modules from sync to asyncio (much higher throughput); sync/async interop via message queues; integrated process-based scanners. #tech[Python, asyncio, multiprocessing]
   - Set up logging and metrics delivery (Carbon/Graphite/Grafana); reworked the OAuth-based auth system.
 ]
 
@@ -97,13 +102,13 @@ Senior Python Developer and Tech Lead, 10+ years in backend, microservices and h
 // ---------------- Projects ----------------
 #section[Selected Projects]
 
-- *Dali* #text(fill: muted)[— on-prem RCA diagnostics for industry]: structured root-cause reports over RAG, data stays in the customer's network; assembly-line pilot. #tech[FastAPI, LiteLLM, PostgreSQL/pgvector]
+- *Dali* #text(fill: muted)[— on-prem RCA diagnostics for industry, built at UNIECS]: structured root-cause reports over RAG, data stays in the plant's network. #tech[FastAPI, Haystack, LiteLLM, PostgreSQL/pgvector]
 - *Rubezh* #text(fill: muted)[— self-hostable LLM guardrail (RU/technical)]: blocks prompt injection and jailbreaks without flagging legitimate safety-manual terms. #tech[Python, FastAPI, LiteLLM]
 - *Open source* #text(fill: muted)[—] Supportal (web-chat to Telegram relay), MCP servers (QEMU, unix-pass), a workstation CVE scanner.
 
 // ---------------- Education ----------------
 #section[Education]
-#grid(columns: (1fr, auto), row-gutter: 2.5pt, align: (left, right),
-  [*Master's degree* — Computer Science and Management in Technical Systems \ #text(fill: muted, size: 9pt)[St. Petersburg State University of Aerospace Instrumentation]], [#text(fill: muted, size: 9pt)[2016]],
-  [*Bachelor's degree* (not finished) — Computer Science and Management in Technical Systems \ #text(fill: muted, size: 9pt)[Peter the Great St. Petersburg Polytechnic University]], [#text(fill: muted, size: 9pt)[2002]],
-)
+#text(size: 7.7pt)[
+*Master's degree*, Computer Science and Management in Technical Systems, St. Petersburg State University of Aerospace Instrumentation, 2016. \
+*Bachelor's degree* (not finished), same field, Peter the Great St. Petersburg Polytechnic University, 2002.
+]

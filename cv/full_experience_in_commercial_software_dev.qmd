@@ -15,10 +15,11 @@ about:
 ---
 ### Independent Projects & R&D
 
-Recent independent work spans industrial LLM systems, application security, and geospatial machine learning, alongside open-source developer tools. Projects include private products and self-hosted tooling for Russian-language and regulated technical domains.
+Recent work spans industrial LLM systems, application security, and geospatial machine learning, alongside open-source developer tools. Projects include private products and self-hosted tooling for Russian-language and regulated technical domains.
 
 #### Dali (ДаЛи) — on-prem RCA diagnostics for industrial equipment
 - **Status:** MVP in progress; the service stack is deployed and running.
+- **How it was built:** ran the project AI-first — ADRs, user stories, architecture and status documents and a feature history are the contract, and implementation is written against them. Tried a software factory on it: role-specialized agents (architect review, backend, database, LLM, frontend, reviewer) work from those specs, while lint hooks, unit/E2E tests and evaluation gates decide what lands. Solo build, roughly 700 commits in four months.
 - Root-cause analysis of equipment failures from a symptom description. Produces a structured RCA report: root causes with evidence citations, an Ishikawa / 5-Why breakdown, and recommended actions, built on a RAG pipeline. Russian language; all data stays inside the partner's network. First pilot runs on an assembly line.
 - Built the system as composable services: an OpenAI-compatible RCA engine, a Chainlit UI for engineers, an admin UI for content, prompts, users and evaluation, the Rubezh guardrail as an input guard, and a native retrieval store, with LiteLLM routing across providers.
 - Split out **dali-drawing**, a standalone service that turns engineering drawings (PDF) into structured records. A vector branch (PyMuPDF) handles born-digital CAD files; an OCR branch (RapidOCR on ONNX Runtime) handles scans; an LLM fills in the GOST title-block fields. Isolated to keep the heavy computer-vision dependencies separate and give it its own release cycle, shipped through GHCR CI/CD.
@@ -62,6 +63,16 @@ Recent independent work spans industrial LLM systems, application security, and 
 - **[mcp-server-trello](https://github.com/Neanderthal/mcp-server-trello)** — MCP server for interacting with Trello boards from inside an AI agent. TypeScript.
 
 ### My experience in commercial software development, from the start to the present day
+
+#### UNIECS (Объединение экспертов «Северная Столица»)
+- **Duration:** August 2026 – Present
+- **Website:** [uniecs.pro](https://uniecs.pro)
+- **Sector:** Lean manufacturing consulting, AI products
+- **Tech Lead / AI Engineer**
+	- Build Dali, the on-prem AI assistant behind the company's "daily efficiency with AI" service: an engineer describes a failure symptom and gets a structured root-cause report with document evidence, Ishikawa / 5-Why, checks for each hypothesis and corrective actions. Russian language; the plant's data stays inside its own network.
+	- Built the full stack solo: OpenAI-compatible RCA engine, Chainlit workspace for engineers, admin console for content, metadata, prompts, users and evaluation, and ingestion for PDFs, spreadsheets and engineering drawings (vector and OCR branches plus a separate drawing service).
+	- Hybrid retrieval on PostgreSQL + pgvector: vector search and RU/EN full-text fused with RRF, equipment-scoped metadata and cross-language queries. Models are routed through LiteLLM (DeepSeek, YandexGPT, GigaChat) with local bge-m3 embeddings and a distilled Qwen input guardrail.
+	- Evaluation harness with an LLM judge and A/B regression gates. Ran the project AI-first and spec-driven, with role-specialized agents as a software-factory experiment; roughly 700 commits in four months.
 
 #### Raiffeisen
 - **Duration:** March 2024 – June 2026 (2 years 4 months)
